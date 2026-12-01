@@ -20,6 +20,7 @@ module Ioki
         attribute :privacy_policy_url,     on: :read, type: :string
         attribute :publisher_name,         on: :read, type: :string
         attribute :sms_support_number,     on: :read, type: :string
+        attribute :sso_channels,           on: :read, type: :array, class_name: 'SsoChannel'
         attribute :stripe_account_id,      on: :read, type: :string
         attribute :stripe_publishable_key, on: :read, type: :string
         attribute :support_email,          on: :read, type: :string
