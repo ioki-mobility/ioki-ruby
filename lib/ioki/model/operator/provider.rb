@@ -41,6 +41,11 @@ module Ioki
                   type:       :object,
                   class_name: 'Operator'
 
+        attribute :default_user_segment,
+                  on:         :read,
+                  type:       :object,
+                  class_name: 'UserSegment'
+
         attribute :features,
                   on:         :read,
                   type:       :object,
