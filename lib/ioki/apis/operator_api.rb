@@ -820,6 +820,11 @@ module Ioki
         :line_serving,
         base_path:   [API_BASE_PATH, 'products', :id, 'task_lists', :id],
         model_class: Ioki::Model::Operator::LineServing
+      ),
+      Endpoints::Index.new(
+        :user_segments,
+        base_path:   [API_BASE_PATH, 'providers', :id],
+        model_class: Ioki::Model::Operator::UserSegment
       )
     ].freeze
   end

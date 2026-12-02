@@ -3511,4 +3511,16 @@ RSpec.describe Ioki::OperatorApi do
         .to be_a(Ioki::Model::Operator::LineServing)
     end
   end
+
+  describe '#user_segments(id)' do
+    it 'calls request on the client with expected params' do
+      expect(operator_client).to receive(:request) do |params|
+        expect(params[:url].to_s).to eq('operator/providers/0815/user_segments')
+        result_with_index_data
+      end
+
+      expect(operator_client.user_segments('0815', options))
+        .to all(be_a(Ioki::Model::Operator::UserSegment))
+    end
+  end
 end
