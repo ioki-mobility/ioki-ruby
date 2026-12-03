@@ -14,6 +14,8 @@ module Ioki
         attribute :destination,    type: :object,  on: :create, class_name: 'RequestedPoint', unvalidated: true
         # The model does not return it but it's used when sending data to the server.
         attribute :product_id,     type: :string,  on: :create, unvalidated: true
+        # The model does not return it but it's used when sending data to the server.
+        attribute :passengers,     type: :array,   on: :create, class_name: 'RidePassenger', unvalidated: true
         attribute :assistances, on: :read, type: :array, class_name: 'Assistance'
         attribute :availability, on: :read, type: :object, class_name: 'Availability'
         attribute :constraints, on: :read, type: :object, class_name: 'Constraints'
