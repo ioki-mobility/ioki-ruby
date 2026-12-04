@@ -139,6 +139,73 @@ RSpec.describe Ioki::PlatformApi do
     end
   end
 
+  describe '#webhooks(provider_id)' do
+    it 'calls request on the client with expected params' do
+      expect(platform_client).to receive(:request) do |params|
+        expect(params[:url].to_s).to eq('platform/providers/0815/webhooks')
+        result_with_index_data
+      end
+
+      expect(platform_client.webhooks('0815', options))
+        .to all(be_a(Ioki::Model::Platform::Webhook))
+    end
+  end
+
+  describe '#create_webhook(provider_id, webhook)' do
+    let(:webhook) do
+      Ioki::Model::Platform::Webhook.new(
+        webhook_url:                   'https://example.com/webhooks',
+        api_version:                   '20201201',
+        secret:                        'a' * 24,
+        subscribed_to_all_event_types: false,
+        subscribed_event_types:        ['task_list.updated'],
+        product_filter_enabled:        false
+      )
+    end
+
+    it 'calls request on the client with expected params, including the secret' do
+      expect(platform_client).to receive(:request) do |params|
+        expect(params[:url].to_s).to eq('platform/providers/0815/webhooks')
+        expect(params[:method]).to eq :post
+        expect(params[:body][:data]).to include(webhook_url: 'https://example.com/webhooks', secret: 'a' * 24,
+                                                subscribed_event_types: ['task_list.updated'])
+        [result_with_data, full_response]
+      end
+
+      expect(platform_client.create_webhook('0815', webhook, options))
+        .to be_a(Ioki::Model::Platform::Webhook)
+    end
+  end
+
+  describe '#update_webhook(provider_id, webhook)' do
+    let(:webhook) { Ioki::Model::Platform::Webhook.new(id: '4711', webhook_url: 'https://example.com/webhooks') }
+
+    it 'calls request on the client with expected params, keeping the secret when none is given' do
+      expect(platform_client).to receive(:request) do |params|
+        expect(params[:url].to_s).to eq('platform/providers/0815/webhooks/4711')
+        expect(params[:method]).to eq :patch
+        expect(params[:body][:data]).to eq(webhook_url: 'https://example.com/webhooks')
+        [result_with_data, full_response]
+      end
+
+      expect(platform_client.update_webhook('0815', webhook, options))
+        .to be_a(Ioki::Model::Platform::Webhook)
+    end
+  end
+
+  describe '#delete_webhook(provider_id, webhook_id)' do
+    it 'calls request on the client with expected params' do
+      expect(platform_client).to receive(:request) do |params|
+        expect(params[:url].to_s).to eq('platform/providers/0815/webhooks/4711')
+        expect(params[:method]).to eq(:delete)
+        result_with_data
+      end
+
+      expect(platform_client.delete_webhook('0815', '4711', options))
+        .to be_a(Ioki::Model::Platform::Webhook)
+    end
+  end
+
   describe '#delete_station(product_id, station_id)' do
     it 'calls request on the client with expected params' do
       expect(platform_client).to receive(:request) do |params|
