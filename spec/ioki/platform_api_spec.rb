@@ -193,6 +193,19 @@ RSpec.describe Ioki::PlatformApi do
     end
   end
 
+  describe '#delete_webhook(provider_id, webhook_id)' do
+    it 'calls request on the client with expected params' do
+      expect(platform_client).to receive(:request) do |params|
+        expect(params[:url].to_s).to eq('platform/providers/0815/webhooks/4711')
+        expect(params[:method]).to eq(:delete)
+        result_with_data
+      end
+
+      expect(platform_client.delete_webhook('0815', '4711', options))
+        .to be_a(Ioki::Model::Platform::Webhook)
+    end
+  end
+
   describe '#delete_station(product_id, station_id)' do
     it 'calls request on the client with expected params' do
       expect(platform_client).to receive(:request) do |params|

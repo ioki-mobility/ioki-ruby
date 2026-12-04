@@ -158,7 +158,6 @@ module Ioki
       Endpoints.crud_endpoints(
         :webhook,
         base_path:   [API_BASE_PATH, 'providers', :id],
-        except:      [:delete],
         model_class: Ioki::Model::Platform::Webhook
       ),
       Endpoints::Index.new(
