@@ -64,6 +64,7 @@ module Ioki
                     type:       :object,
                     class_name: [
                       'VendorData::Easymile',
+                      'VendorData::Holon',
                       'VendorData::Iav',
                       'VendorData::Mobileye',
                       'VendorData::Navya',
