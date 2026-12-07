@@ -4,6 +4,7 @@ RSpec.describe Ioki::Model::Platform::HardwareIntegration::Asset do
   describe 'vendor_data' do
     {
       'easymile' => Ioki::Model::Platform::HardwareIntegration::VendorData::Easymile,
+      'holon'    => Ioki::Model::Platform::HardwareIntegration::VendorData::Holon,
       'iav'      => Ioki::Model::Platform::HardwareIntegration::VendorData::Iav,
       'mobileye' => Ioki::Model::Platform::HardwareIntegration::VendorData::Mobileye,
       'navya'    => Ioki::Model::Platform::HardwareIntegration::VendorData::Navya,
