@@ -333,6 +333,11 @@ module Ioki
         :line_serving,
         base_path:   [API_BASE_PATH, 'products', :id, 'task_lists', :id],
         model_class: Ioki::Model::Platform::LineServing
+      ),
+      Endpoints.crud_endpoints(
+        :line_leg,
+        base_path:   [API_BASE_PATH, 'products', :id, 'lines', :id],
+        model_class: Ioki::Model::Platform::LineLeg
       )
     ].freeze
   end
