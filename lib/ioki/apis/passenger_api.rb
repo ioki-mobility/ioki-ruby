@@ -105,6 +105,11 @@ module Ioki
         base_path:   [API_BASE_PATH],
         model_class: Ioki::Model::Passenger::PhoneVerificationRequest
       ),
+      Endpoints::Create.new(
+        :request_token,
+        base_path:   [API_BASE_PATH],
+        model_class: Ioki::Model::Passenger::RequestToken
+      ),
       Endpoints::Update.new(
         :user,
         path:        'user',

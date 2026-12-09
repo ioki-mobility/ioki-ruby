@@ -224,6 +224,40 @@ RSpec.describe Ioki::PassengerApi do
     end
   end
 
+  describe '#create_request_token' do
+    let(:request_token) do
+      Ioki::Model::Passenger::RequestToken.new(code: 'one-time-code', code_verifier: 'pkce-verifier')
+    end
+
+    it 'calls request on the client with expected params' do
+      expect(passenger_client).to receive(:request) do |params|
+        expect(params[:url].to_s).to eq('passenger/request_tokens')
+        expect(params[:body]).to eq(data: { code: 'one-time-code', code_verifier: 'pkce-verifier' })
+        [result_with_data, full_response]
+      end
+
+      expect(passenger_client.create_request_token(request_token, options))
+        .to be_a Ioki::Model::Passenger::RequestToken
+    end
+
+    context 'with a verified claim' do
+      let(:request_token) do
+        Ioki::Model::Passenger::RequestToken.new(channel: 'email', claim: 'email@example.com', code: 'HALLO')
+      end
+
+      it 'calls request on the client with expected params' do
+        expect(passenger_client).to receive(:request) do |params|
+          expect(params[:url].to_s).to eq('passenger/request_tokens')
+          expect(params[:body]).to eq(data: { channel: 'email', claim: 'email@example.com', code: 'HALLO' })
+          [result_with_data, full_response]
+        end
+
+        expect(passenger_client.create_request_token(request_token, options))
+          .to be_a Ioki::Model::Passenger::RequestToken
+      end
+    end
+  end
+
   describe '#update_user_phone_number' do
     let(:user_phone_number) { Ioki::Model::Passenger::UserPhoneNumber.new(phone_number: '491601234567', code: 'HALLO') }
 

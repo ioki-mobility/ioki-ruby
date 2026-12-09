@@ -12,6 +12,7 @@ module Ioki
         attribute :first_name, on: [:read, :update], type: :string
         attribute :last_name, on: [:read, :update], type: :string
         attribute :phone_number, on: :read, type: :string
+        attribute :phone_number_verified, on: :read, type: :boolean
         attribute :locale, on: :read, type: :string
         attribute :airship_named_user_id, on: :read, type: :integer
         attribute :allow_marketing, on: :read, type: :boolean
