@@ -3523,4 +3523,70 @@ RSpec.describe Ioki::OperatorApi do
         .to all(be_a(Ioki::Model::Operator::UserSegment))
     end
   end
+
+  describe '#line_legs(product_id, line_id)' do
+    it 'calls request on the client with expected params' do
+      expect(operator_client).to receive(:request) do |params|
+        expect(params[:url].to_s).to eq('operator/products/0815/lines/0815/line_legs')
+        result_with_index_data
+      end
+
+      expect(operator_client.line_legs('0815', '0815', options))
+        .to all(be_a(Ioki::Model::Operator::LineLeg))
+    end
+  end
+
+  describe '#line_leg(product_id, line_id, line_leg_id)' do
+    it 'calls request on the client with expected params' do
+      expect(operator_client).to receive(:request) do |params|
+        expect(params[:url].to_s).to eq('operator/products/0815/lines/0815/line_legs/4711')
+        [result_with_data, full_response]
+      end
+
+      expect(operator_client.line_leg('0815', '0815', '4711', options))
+        .to be_a(Ioki::Model::Operator::LineLeg)
+    end
+  end
+
+  describe '#create_line_leg(product_id, line_id, line_leg)' do
+    let(:line_leg) { Ioki::Model::Operator::LineLeg.new({ id: '4711' }) }
+
+    it 'calls request on the client with expected params' do
+      expect(operator_client).to receive(:request) do |params|
+        expect(params[:url].to_s).to eq('operator/products/0815/lines/0815/line_legs')
+        expect(params[:method]).to eq(:post)
+        [result_with_data, full_response]
+      end
+
+      expect(operator_client.create_line_leg('0815', '0815', line_leg, options))
+        .to be_a(Ioki::Model::Operator::LineLeg)
+    end
+  end
+
+  describe '#delete_line_leg(product_id, line_id, line_leg_id)' do
+    it 'calls request on the client with expected params' do
+      expect(operator_client).to receive(:request) do |params|
+        expect(params[:url].to_s).to eq('operator/products/0815/lines/0815/line_legs/4711')
+        expect(params[:method]).to eq(:delete)
+        result_with_data
+      end
+
+      expect(operator_client.delete_line_leg('0815', '0815', '4711', options))
+        .to be_a(Ioki::Model::Operator::LineLeg)
+    end
+  end
+
+  describe '#update_line_leg(product_id, line_id, line_leg_id, line_leg)' do
+    let(:line_leg) { Ioki::Model::Operator::LineLeg.new({ id: '4711' }) }
+    it 'calls request on the client with expected params' do
+      expect(operator_client).to receive(:request) do |params|
+        expect(params[:url].to_s).to eq('operator/products/0815/lines/0815/line_legs/4711')
+        expect(params[:method]).to eq(:patch)
+        [result_with_data, full_response]
+      end
+
+      expect(operator_client.update_line_leg('0815', '0815', '4711', line_leg, options))
+        .to be_a(Ioki::Model::Operator::LineLeg)
+    end
+  end
 end
