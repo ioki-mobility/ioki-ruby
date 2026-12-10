@@ -163,9 +163,10 @@ module Ioki
                   type: :string
 
         attribute :line_servings,
-                  on:         :read,
-                  type:       :array,
-                  class_name: 'LineServing'
+                  on:             [:read, :create],
+                  type:           :array,
+                  omit_if_nil_on: [:create],
+                  class_name:     'LineServing'
 
         attribute :driver_name,
                   on:   :read,
