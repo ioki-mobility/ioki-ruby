@@ -163,7 +163,7 @@ module Ioki
                   type: :string
 
         attribute :line_servings,
-                  on:         :read,
+                  on:         [:read, :create],
                   type:       :array,
                   class_name: 'LineServing'
 
