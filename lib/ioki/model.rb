@@ -22,8 +22,9 @@ Dir[File.join(__dir__, 'model', 'operator', '**', '*')].reject do |filename|
   filename == File.join(__dir__, 'model', 'operator', 'base.rb') ||
     !File.file?(filename)
 end.sort.each { |file| require file }
-Dir[File.join(__dir__, 'model', 'webhooks', '*')].reject do |filename|
-  filename == File.join(__dir__, 'model', 'webhooks', 'base.rb')
+Dir[File.join(__dir__, 'model', 'webhooks', '**', '*')].reject do |filename|
+  filename == File.join(__dir__, 'model', 'webhooks', 'base.rb') ||
+    !File.file?(filename)
 end.sort.each { |file| require file }
 
 module Ioki
