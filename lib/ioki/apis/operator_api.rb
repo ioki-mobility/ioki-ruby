@@ -825,6 +825,11 @@ module Ioki
         :user_segments,
         base_path:   [API_BASE_PATH, 'providers', :id],
         model_class: Ioki::Model::Operator::UserSegment
+      ),
+      Endpoints.crud_endpoints(
+        :line_leg,
+        base_path:   [API_BASE_PATH, 'products', :id, 'lines', :id],
+        model_class: Ioki::Model::Operator::LineLeg
       )
     ].freeze
   end
