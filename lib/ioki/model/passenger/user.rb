@@ -28,6 +28,7 @@ module Ioki
         attribute :registered, on: :read, type: :boolean
         attribute :remaining_referrals, on: :read, type: :integer
         attribute :unique_customer_id, on: :read, type: :string
+        attribute :user_data_externally_managed, on: :read, type: :boolean
         attribute :version, on: [:read, :update], type: :integer
       end
     end
