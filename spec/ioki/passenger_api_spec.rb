@@ -155,6 +155,17 @@ RSpec.describe Ioki::PassengerApi do
     end
   end
 
+  describe '#user_management' do
+    it 'calls request on the client with expected params' do
+      expect(passenger_client).to receive(:request) do |params|
+        expect(params[:url].to_s).to eq('passenger/user/user_management')
+        [result_with_data, full_response]
+      end
+
+      expect(passenger_client.user_management(options)).to be_a Ioki::Model::Passenger::UserManagement
+    end
+  end
+
   describe '#current_ride' do
     it 'calls request on the client with expected params' do
       expect(passenger_client).to receive(:request) do |params|
