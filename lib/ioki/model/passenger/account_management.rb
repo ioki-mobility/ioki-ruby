@@ -3,7 +3,8 @@
 module Ioki
   module Model
     module Passenger
-      class UserManagement < Base
+      class AccountManagement < Base
+        attribute :type, on: :read, type: :string
         attribute :url, on: :read, type: :string
       end
     end
