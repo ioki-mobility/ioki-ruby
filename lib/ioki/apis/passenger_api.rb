@@ -35,12 +35,6 @@ module Ioki
         base_path:   [API_BASE_PATH],
         model_class: Ioki::Model::Passenger::User
       ),
-      Endpoints::ShowSingular.new(
-        :user_management,
-        base_path:   [],
-        path:        [API_BASE_PATH, 'user', 'user_management'],
-        model_class: Ioki::Model::Passenger::UserManagement
-      ),
       Endpoints::Index.new(
         :products,
         base_path:   [API_BASE_PATH],

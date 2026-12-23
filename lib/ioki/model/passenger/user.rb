@@ -8,6 +8,7 @@ module Ioki
         attribute :id, on: :read, type: :string
         attribute :created_at, on: :read, type: :date_time
         attribute :updated_at, on: :read, type: :date_time
+        attribute :account_management, on: :read, type: :object, class_name: 'AccountManagement'
         attribute :email, on: [:read, :update], type: :object, class_name: 'Email'
         attribute :first_name, on: [:read, :update], type: :string
         attribute :last_name, on: [:read, :update], type: :string
@@ -28,7 +29,6 @@ module Ioki
         attribute :registered, on: :read, type: :boolean
         attribute :remaining_referrals, on: :read, type: :integer
         attribute :unique_customer_id, on: :read, type: :string
-        attribute :user_data_externally_managed, on: :read, type: :boolean
         attribute :version, on: [:read, :update], type: :integer
       end
     end

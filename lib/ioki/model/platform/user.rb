@@ -8,6 +8,7 @@ module Ioki
         attribute :id, on: :read, type: :string
         attribute :created_at, on: :read, type: :date_time
         attribute :updated_at, on: :read, type: :date_time
+        attribute :account_management, on: :read, type: :object, class_name: 'AccountManagement'
         attribute :analytics_tracking, on: [:read, :create], type: :boolean
         attribute :claimed, on: [:create], type: :boolean
         attribute :email,
@@ -29,7 +30,6 @@ module Ioki
         attribute :provider_id, type: :string, on: :read
         attribute :terms_accepted, type: :boolean, on: [:create, :update], unvalidated: true
         attribute :terms_accepted_at, type: :date_time, on: :read
-        attribute :user_data_externally_managed, type: :boolean, on: :read
         attribute :logpay_customer_set, on: :read, type: :boolean
         attribute :version, type: :integer, on: [:read, :update]
       end
