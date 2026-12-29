@@ -101,6 +101,14 @@ module Ioki
         outgoing_model_class: Ioki::Model::Passenger::UserFlags
       ),
       Endpoints::Create.new(
+        :user_logout,
+        method_name:          :logout_user,
+        base_path:            [API_BASE_PATH, 'user'],
+        path:                 'logout',
+        model_class:          Ioki::Model::Passenger::User,
+        outgoing_model_class: :empty
+      ),
+      Endpoints::Create.new(
         :phone_verification_request,
         base_path:   [API_BASE_PATH],
         model_class: Ioki::Model::Passenger::PhoneVerificationRequest

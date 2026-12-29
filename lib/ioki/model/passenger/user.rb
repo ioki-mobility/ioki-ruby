@@ -28,6 +28,7 @@ module Ioki
         attribute :referring_user_set, on: :read, type: :boolean
         attribute :registered, on: :read, type: :boolean
         attribute :remaining_referrals, on: :read, type: :integer
+        attribute :sso_signout_url, on: :read, type: :string
         attribute :unique_customer_id, on: :read, type: :string
         attribute :version, on: [:read, :update], type: :integer
       end

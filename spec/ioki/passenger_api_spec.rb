@@ -358,6 +358,23 @@ RSpec.describe Ioki::PassengerApi do
     end
   end
 
+  describe '#logout_user' do
+    let(:result_with_data) { { 'data' => { 'sso_signout_url' => 'https://example.com/signout' } } }
+
+    it 'calls request on the client with expected params' do
+      expect(passenger_client).to receive(:request) do |params|
+        expect(params[:url].to_s).to eq('passenger/user/logout')
+        expect(params[:method]).to eq(:post)
+        [result_with_data, full_response]
+      end
+
+      user = passenger_client.logout_user(nil, options)
+
+      expect(user).to be_a(Ioki::Model::Passenger::User)
+      expect(user.sso_signout_url).to eq('https://example.com/signout')
+    end
+  end
+
   describe '#update_language' do
     it 'internally dispatches to the correct client methods' do
       expect(passenger_client).to receive(:request) do |params|
