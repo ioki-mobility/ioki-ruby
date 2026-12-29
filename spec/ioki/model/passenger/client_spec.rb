@@ -3,9 +3,11 @@
 RSpec.describe Ioki::Model::Passenger::Client do
   subject(:client) do
     described_class.new(
-      'type'         => 'client',
-      'identifier'   => 'marmot-web',
-      'sso_channels' => [
+      'type'                         => 'client',
+      'identifier'                   => 'marmot-web',
+      'signin_verification_channels' => %w[email sso],
+      'signup_verification_channels' => %w[sso],
+      'sso_channels'                 => [
         {
           'type'            => 'sso_channel',
           'slug'            => 'kestrel',
@@ -27,5 +29,10 @@ RSpec.describe Ioki::Model::Passenger::Client do
         )
       )
     )
+  end
+
+  it 'deserializes the verification channels' do
+    expect(client.signin_verification_channels).to eq(%w[email sso])
+    expect(client.signup_verification_channels).to eq(%w[sso])
   end
 end
