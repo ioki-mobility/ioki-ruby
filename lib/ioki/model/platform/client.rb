@@ -10,6 +10,8 @@ module Ioki
         attribute :identifier, on: :read, type: :string
         attribute :min_version, on: :read, type: :string
         attribute :name, on: :read, type: :string
+        attribute :signin_verification_channels, on: :read, type: :array
+        attribute :signup_verification_channels, on: :read, type: :array
       end
     end
   end
